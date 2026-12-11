@@ -5,131 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Requirements Tracker</title>
 <style>
-  :root {
-    --bg: #f6f8fa;
-    --card: #ffffff;
-    --border: #d0d7de;
-    --text: #1f2328;
-    --muted: #656d76;
-    --accent: #0969da;
-    --danger: #cf222e;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  .subtitle { color: var(--muted); margin: 0 0 24px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
-  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-  input, select {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font: inherit;
-    background: #fff;
-  }
-  button {
-    padding: 8px 16px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: #f6f8fa;
-    font: inherit;
-    cursor: pointer;
-  }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  button.danger { color: var(--danger); }
-  .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .toolbar select { width: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); font-size: 14px; }
-  th { color: var(--muted); font-weight: 600; }
-  .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #eaeef2;
-    font-size: 12px;
-    white-space: nowrap;
-  }
-  .empty { color: var(--muted); text-align: center; padding: 24px 8px; }
+  :root { --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#656d76; --accent:#0969da; --danger:#cf222e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  .container { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .subtitle { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; align-items:end; }
+  label { display:block; font-size:14px; font-weight:600; margin-bottom:4px; }
+  input, select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:6px; font:inherit; background:#fff; }
+  button { padding:8px 16px; border:1px solid var(--border); border-radius:6px; background:#f6f8fa; font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { color:var(--danger); }
+  .toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .toolbar select { width:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); font-size:14px; }
+  th { color:var(--muted); font-weight:600; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; background:#eaeef2; font-size:12px; white-space:nowrap; }
+  .empty { color:var(--muted); text-align:center; padding:24px 8px; }
 </style>
 </head>
 <body>
 <div class="container">
   <h1>Requirements Tracker</h1>
   <p class="subtitle">Capture, prioritize, and track requirements through delivery and UAT.</p>
-
   <div class="card">
     <form id="requirement-form">
-      <div>
-        <label for="title">Title</label>
-        <input id="title" required placeholder="e.g. Users can reset their password" />
-      </div>
-      <div>
-        <label for="stakeholder">Stakeholder</label>
-        <input id="stakeholder" placeholder="e.g. Operations" />
-      </div>
-      <div>
-        <label for="priority">Priority (MoSCoW)</label>
-        <select id="priority">
-          <option>Must</option>
-          <option>Should</option>
-          <option>Could</option>
-          <option>Won't</option>
-        </select>
-      </div>
-      <div>
-        <label for="status">Status</label>
-        <select id="status">
-          <option>Draft</option>
-          <option>In Review</option>
-          <option>Approved</option>
-          <option>In UAT</option>
-          <option>Done</option>
-        </select>
-      </div>
+      <div><label for="title">Title</label><input id="title" required placeholder="e.g. Users can reset their password" /></div>
+      <div><label for="stakeholder">Stakeholder</label><input id="stakeholder" placeholder="e.g. Operations" /></div>
+      <div><label for="priority">Priority (MoSCoW)</label>
+        <select id="priority"><option>Must</option><option>Should</option><option>Could</option><option>Won't</option></select></div>
+      <div><label for="status">Status</label>
+        <select id="status"><option>Draft</option><option>In Review</option><option>Approved</option><option>In UAT</option><option>Done</option></select></div>
       <button type="submit" class="primary">Add requirement</button>
     </form>
   </div>
-
   <div class="card">
     <div class="toolbar">
-      <label for="filter" style="margin: 0;">Filter by status</label>
-      <select id="filter">
-        <option value="All">All</option>
-        <option>Draft</option>
-        <option>In Review</option>
-        <option>Approved</option>
-        <option>In UAT</option>
-        <option>Done</option>
-      </select>
-      <span id="summary" class="subtitle" style="margin: 0;"></span>      <button type="button" id="export-csv">Export CSV</button>
+      <label for="filter" style="margin:0;">Filter by status</label>
+      <select id="filter"><option value="All">All</option><option>Draft</option><option>In Review</option><option>Approved</option><option>In UAT</option><option>Done</option></select>
+      <span id="summary" class="subtitle" style="margin:0;"></span>
+      <button type="button" id="export-csv">Export CSV</button>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th><th>Title</th><th>Stakeholder</th><th>Priority</th><th>Status</th><th></th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <table><thead><tr><th>ID</th><th>Title</th><th>Stakeholder</th><th>Priority</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table>
     <p id="empty" class="empty" hidden>No requirements to show. Add one above.</p>
   </div>
 </div>
-
 <script>
   const STORAGE_KEY = "requirements-tracker";
   const form = document.getElementById("requirement-form");
@@ -137,44 +61,23 @@
   const rows = document.getElementById("rows");
   const empty = document.getElementById("empty");
   const summary = document.getElementById("summary");
-
   let requirements = load();
-
-  function load() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch {
-      return [];
-    }
-  }
-
-  function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(requirements));
-  }
-
+  function load() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(requirements)); }
   function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, (ch) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[ch]));
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
   }
-
+  function countByStatus(list) {
+    return list.reduce((counts, r) => { counts[r.status] = (counts[r.status] || 0) + 1; return counts; }, {});
+  }
   function render() {
-    const visible = requirements.filter(
-      (r) => filter.value === "All" || r.status === filter.value
-    );
-    rows.innerHTML = visible.map((r) => `
-      <tr>
-        <td>${escapeHtml(r.id)}</td>
-        <td>${escapeHtml(r.title)}</td>
-        <td>${escapeHtml(r.stakeholder || "—")}</td>
-        <td><span class="badge">${escapeHtml(r.priority)}</span></td>
-        <td><span class="badge">${escapeHtml(r.status)}</span></td>
-        <td><button class="danger" data-delete="${escapeHtml(r.id)}">Delete</button></td>
-      </tr>`).join("");
+    const visible = requirements.filter((r) => filter.value === "All" || r.status === filter.value);
+    rows.innerHTML = visible.map((r) => `<tr><td>${escapeHtml(r.id)}</td><td>${escapeHtml(r.title)}</td><td>${escapeHtml(r.stakeholder || "—")}</td><td><span class="badge">${escapeHtml(r.priority)}</span></td><td><span class="badge">${escapeHtml(r.status)}</span></td><td><button class="danger" data-delete="${escapeHtml(r.id)}">Delete</button></td></tr>`).join("");
     empty.hidden = visible.length > 0;
-    summary.textContent = `${visible.length} of ${requirements.length} requirement(s) shown`;
+    const counts = countByStatus(requirements);
+    const breakdown = Object.entries(counts).map(([s, n]) => `${s}: ${n}`).join(" · ");
+    summary.textContent = `${visible.length} of ${requirements.length} requirement(s) shown` + (breakdown ? ` (${breakdown})` : "");
   }
-
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const nextNumber = requirements.reduce((max, r) => {
@@ -188,21 +91,25 @@
       priority: document.getElementById("priority").value,
       status: document.getElementById("status").value,
     });
-    save();
-    form.reset();
-    render();
+    save(); form.reset(); render();
   });
-
   rows.addEventListener("click", (event) => {
     const id = event.target.dataset.delete;
     if (!id) return;
     requirements = requirements.filter((r) => r.id !== id);
-    save();
-    render();
+    save(); render();
   });
-
-  document.querySelector("#export-csv").addEventListener("click", () => { const csvCell = (value) => '"' + String(value ?? "").replace(/"/g, '""') + '"'; const csvRows = [["ID", "Title", "Stakeholder", "Priority", "Status"], ...requirements.map(({ id, title, stakeholder, priority, status }) => [id, title, stakeholder, priority, status])]; const csv = "\uFEFF" + csvRows.map((row) => row.map(csvCell).join(",")).join("
-"); const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = "requirements.csv"; link.click(); URL.revokeObjectURL(url); }); filter.addEventListener("change", render);
+  document.querySelector("#export-csv").addEventListener("click", () => {
+    const csvCell = (value) => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+    const csvRows = [["ID", "Title", "Stakeholder", "Priority", "Status"],
+      ...requirements.map((r) => [r.id, r.title, r.stakeholder, r.priority, r.status])];
+    const csv = csvRows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = "requirements.csv"; link.click();
+    URL.revokeObjectURL(url);
+  });
+  filter.addEventListener("change", render);
   render();
 </script>
 </body>

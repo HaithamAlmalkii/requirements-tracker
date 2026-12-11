@@ -116,7 +116,7 @@
         <option>In UAT</option>
         <option>Done</option>
       </select>
-      <span id="summary" class="subtitle" style="margin: 0;"></span>
+      <span id="summary" class="subtitle" style="margin: 0;"></span>      <button type="button" id="export-csv">Export CSV</button>
     </div>
     <table>
       <thead>
@@ -201,7 +201,8 @@
     render();
   });
 
-  filter.addEventListener("change", render);
+  document.querySelector("#export-csv").addEventListener("click", () => { const csvCell = (value) => '"' + String(value ?? "").replace(/"/g, '""') + '"'; const csvRows = [["ID", "Title", "Stakeholder", "Priority", "Status"], ...requirements.map(({ id, title, stakeholder, priority, status }) => [id, title, stakeholder, priority, status])]; const csv = "\uFEFF" + csvRows.map((row) => row.map(csvCell).join(",")).join("
+"); const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = "requirements.csv"; link.click(); URL.revokeObjectURL(url); }); filter.addEventListener("change", render);
   render();
 </script>
 </body>
